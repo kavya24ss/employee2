@@ -1,0 +1,27 @@
+<html>
+    <head>
+        <title>Student Grades</title>
+    </head>
+    <body>
+        <h2>Student Grades</h2>
+        <div id="output"></div>
+        <script>
+            const showOutput=document.getElementById("output");
+            //---Using Promises---
+            fetch("students.json")
+            .then(res=>res.json())
+            .then(studenData=>{
+                showOutput.innerHTML +="<h3>Using Promises:</h3>";
+                studenData.forEach(std=>showOutput.innerHTML +=std.name +"-"+std.marks+"<br>");
+            });
+            //---Using Async/Await---
+            async function loadData() {
+                const res=await fetch("students.json");
+                const studentData=await res.json();
+                showOutput.innerHTML +="<h3>Using Async/Await:</h3>";
+                studentData.forEach(std=>showOutput.innerHTML +=std.name +"-"+std.marks+"<br>");
+            }
+            loadData();
+        </script>
+    </body>
+</html>

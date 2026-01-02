@@ -1,0 +1,40 @@
+<html>
+<head>
+    <title>Employee Details</title>
+</head>
+<body>
+    <h2>Enter Employee Detalis</h2>
+
+    <form id="empform">
+        ID: <input type="text" id="id"><br><br>
+        name:<input type="text" id="name"><br><br>
+        Department:<input type="text" id="dept"><br><br>
+        salary: <input type="text" id="salary"><br><br>
+        <button type="button" onclick="getDetails()">show deatils</button>
+    </form>
+
+    <h3>Employee Details</h3>
+    <div id="output"></div>
+
+    <script>
+        //arrow function to display employee details.
+        const show = emp => `
+            ID: ${emp.id} <br>
+            name: ${emp.name} <br>
+            department: ${emp.departmemt} <br>
+            salary: ${emp.salary}
+        `;
+        //function   to get values from the HTML form
+        function getDetails() {
+            const employee = {
+                id: document.getElementById("id").value,
+                name: document.getElementById("name").value,
+                department: document.getElementById("dept").value,
+                salary: document.getElementById("salary").value   
+            };
+
+            document.getElementById("output").innerHTML = show(employee);
+        } 
+    </script>
+    </body>
+    </html>

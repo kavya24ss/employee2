@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>student grades</h2>
+    <div id="output"></div>
+    <script>
+        //arrow function to calculate grade
+        const grade = marks =>
+            (marks >= 75) ?"Distinction":
+            (marks >= 50) ?"Pass": "Fail";
+
+        //Fetch JSON file
+        fetch("students.json")
+             .then(res => res.json())
+             .then(students => {
+                let result ="";
+                students.forEach(std => {
+                    result += `${std.name} - marks: ${std.marks} - grade: ${grade(std.marks)}<br>`;
+                });
+                document.getElementById("output").innerHTML = result;
+             }) 
+                .catch(err => console.error("error loading JSON:",err));    
+    </script>
+</body>
+</html>
